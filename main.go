@@ -33,7 +33,7 @@ func main() {
 	app.Use(cors.New(cors.Config{
 		// Tambahkan domain Vercel kamu di sini (pisahkan dengan koma).
 		// Ini untuk mencegah error CORS yang sempat kamu alami sebelumnya.
-		AllowOrigins:     "http://localhost:3000, http://127.0.0.1:3000, https://sistem-manajemen-antrian.vercel.app",
+		AllowOrigins:     "http://localhost:3000, http://127.0.0.1:3000, https://smald.vercel.app/",
 		AllowHeaders:     "Origin, Content-Type, Accept, Authorization",
 		AllowMethods:     "GET, POST, PUT, DELETE, OPTIONS",
 		ExposeHeaders:    "Content-Disposition",
