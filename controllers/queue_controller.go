@@ -240,3 +240,24 @@ func DownloadTicket(c *fiber.Ctx) error {
 	// Kirim isi buffer ke client
 	return c.Send(buf.Bytes())
 }
+
+// CallQueue digunakan oleh Admin untuk memanggil nomor antrian
+func CallQueue(c *fiber.Ctx) error {
+	id := c.Params("id")
+	db := config.DB
+
+	var queue models.Queue
+	if err := db.First(&queue, "id = ?", id).Error; err != nil {
+		return c.Status(404).JSON(fiber.Map{"message": "Antrian tidak ditemukan"})
+	}
+
+	// Update status menjadi 'called'
+	// Ini akan memicu Supabase Realtime di frontend user!
+	queue.Status = "called"
+	db.Save(&queue)
+
+	return c.JSON(fiber.Map{
+		"message": "Nomor " + queue.DisplayNum + " dipanggil!",
+		"data":    queue,
+	})
+}
